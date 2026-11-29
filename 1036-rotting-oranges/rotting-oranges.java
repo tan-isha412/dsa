@@ -1,39 +1,37 @@
 class Solution {
-    int[] r={-1,1,0,0};
-    int[] c={0,0,-1,1};
+    int[] r={1,-1,0,0};
+    int[] c={0,0,1,-1};
     public int orangesRotting(int[][] grid) {
+        int minutes=0;
+        int fresh=0;
         ArrayDeque<int[]> q=new ArrayDeque<>();
-        int m=grid.length,n=grid[0].length;
-        int freshf=0;
-        for(int i=0;i<m;i++)
+        for(int i=0;i<grid.length;i++)
         {
-            for(int j=0;j<n;j++)
+            for(int j=0;j<grid[0].length;j++)
             {
                 if(grid[i][j]==2)
                     q.offer(new int[]{i,j});
-                else if(grid[i][j]==1)
-                    freshf++;
+                if(grid[i][j]==1)
+                    fresh++;
             }
         }
-        if(freshf==0 || q.size()==m*n) return 0;
-        if(q.isEmpty()) return -1;
-        int minutes=1;
+        if(fresh==0) return 0;
+        if(fresh==grid.length*grid[0].length) return -1;
         while(!q.isEmpty())
         {
             int s=q.size();
-            for(int j=0;j<s;j++)
+            for(int i=0;i<s;i++)
             {
                 int[] curr=q.poll();
-                for(int i=0;i<4;i++)
+                for(int j=0;j<4;j++)
                 {
-                    int newr=curr[0]+r[i],newc=curr[1]+c[i];
-                    if(newr<0 || newc<0 || newr>=m || newc>=n || grid[newr][newc]!=1) continue;
+                    int newr=curr[0]+r[j],newc=curr[1]+c[j];
+                    if(newr<0 || newr>=grid.length || newc<0 || newc>=grid[0].length || grid[newr][newc]!=1) continue;
                     grid[newr][newc]=2;
-                    freshf--;
+                    fresh--;
                     q.offer(new int[]{newr,newc});
+                    if(fresh==0) return minutes+1;
                 }
-                if(freshf<=0)
-                    return minutes;
             }
             minutes++;
         }
