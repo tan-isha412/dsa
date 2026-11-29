@@ -15,7 +15,10 @@ class Solution {
                 if (Character.isLowerCase(cell))
                     allKeysMask |= 1 << (cell - 'a');
                 if(cell=='@')
+                {
                     q.offer(new int[]{i,j,0,0});
+                    seen[i][j][0]=true;
+                }
             }
         }
         while(!q.isEmpty())
