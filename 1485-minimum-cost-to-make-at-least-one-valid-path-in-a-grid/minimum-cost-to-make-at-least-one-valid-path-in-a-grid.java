@@ -1,33 +1,39 @@
 class Solution {
-    int[] r = {0, 0, 1, -1};
-    int[] c = {1, -1, 0, 0};
+    int[] r={0,0,0,1,-1};
+    int[] c={0,1,-1,0,0};
     public int minCost(int[][] grid) {
+        int minm=Integer.MAX_VALUE;
         int m=grid.length,n=grid[0].length;
-        int[][] dist=new int[m][n];
+        ArrayDeque<int[]> q=new ArrayDeque<>();
+        q.offer(new int[]{m-1,n-1,0});
+        int[][] memo=new int[m][n];
         for(int i=0;i<m;i++)
-            Arrays.fill(dist[i],Integer.MAX_VALUE);
-        dist[0][0]=0;
-        PriorityQueue<int[]> q=new PriorityQueue<>((a,b)->a[2]-b[2]);
-        q.offer(new int[]{0,0,0});
+            Arrays.fill(memo[i],Integer.MAX_VALUE);
+        memo[m-1][n-1]=0;
         while(!q.isEmpty())
         {
-            int[] curr=q.poll();
-            int row=curr[0],col=curr[1];
-            if(curr[2]>dist[row][col]) continue;
-            if(row==grid.length-1 && col==grid[0].length-1) return curr[2];
-            int idx=grid[row][col]-1;
-            for(int i=0;i<4;i++)
+            int s=q.size();
+            for(int j=0;j<s;j++)
             {
-                int newr=row+r[i],newc=col+c[i];
-                if(newr<0 || newc<0 || newr>=grid.length || newc>=grid[0].length) continue;
-                int cost=(i==idx)?0:1;
-                if(dist[newr][newc]>dist[row][col]+cost)
+                int[] curr=q.poll();
+                if(memo[curr[0]][curr[1]]<curr[2]) continue;
+                for(int i=1;i<5;i++)
                 {
-                    dist[newr][newc]=dist[row][col]+cost;
-                    q.offer(new int[]{newr,newc,dist[newr][newc]});
+                    int newr=curr[0]+r[i],newc=curr[1]+c[i];
+                    if(newr<0 || newc<0 || newr>=grid.length || newc>=grid[0].length) continue;
+                    int nextCell = grid[newr][newc];
+                    boolean isFree = (newr + r[nextCell] == curr[0]) && (newc + c[nextCell] == curr[1]);
+                    int newCost = curr[2] + (isFree ? 0 : 1);
+                    if (newCost < memo[newr][newc]) 
+                    {
+                        memo[newr][newc] = newCost;
+                        if (isFree) q.offerFirst(new int[]{newr, newc, newCost});
+                        else q.offerLast(new int[]{newr, newc, newCost});
+                    }
+
                 }
             }
         }
-        return -1;
+        return memo[0][0];
     }
 }
