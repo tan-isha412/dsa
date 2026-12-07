@@ -1,16 +1,17 @@
 class Solution {
     public int maximumCostSubstring(String s, String chars, int[] vals) {
-        int curr=0,maxm=curr;
-        for(int i=0;i<s.length();i++)
+        int[] cost = new int[26];
+        for (int i = 0; i < 26; i++) 
+            cost[i] = i + 1;
+        for (int i = 0; i < chars.length(); i++) 
+            cost[chars.charAt(i) - 'a'] = vals[i];
+        int curr = 0;
+        int maxm = 0;
+        for (char ch : s.toCharArray()) 
         {
-            int val=0;
-            char ch=s.charAt(i);
-            if(chars.indexOf(ch)!=-1)
-                val=vals[chars.indexOf(ch)];
-            else
-                val=ch-'a'+1;
-            curr=Math.max(curr+val,val);
-            maxm=Math.max(maxm,curr);
+            int val = cost[ch - 'a'];
+            curr = Math.max(curr + val, val);
+            maxm = Math.max(maxm, curr);
         }
         return maxm;
     }
