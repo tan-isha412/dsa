@@ -1,28 +1,28 @@
 class Solution {
     public int[][] merge(int[][] intervals) {
-        Arrays.sort(intervals,((a,b)->a[0]-b[0]));
-        ArrayList<int[]> arr=new ArrayList<>();
+        Arrays.sort(intervals, (a, b) -> {
+            return Integer.compare(a[0], b[0]);
+        });
+        ArrayList<int[]> l=new ArrayList<>();
         int start=intervals[0][0],end=intervals[0][1];
-        int i=1;
-        while(i<intervals.length)
+        for(int i=1;i<intervals.length;i++)
         {
-            if(end>=intervals[i][0])
+            if(intervals[i][0]<=end)
                 end=Math.max(end,intervals[i][1]);
             else
             {
-                arr.add(new int[]{start,end});
+                l.add(new int[]{start,end});
                 start=intervals[i][0];
                 end=intervals[i][1];
             }
-            i++;
         }
-        arr.add(new int[]{start,end});
-        int[][] merged=new int[arr.size()][2];
-        for(i=0;i<arr.size();i++)
+        l.add(new int[]{start,end});
+        int[][] ans=new int[l.size()][2];
+        for(int i=0;i<l.size();i++)
         {
-            merged[i][0]=arr.get(i)[0];
-            merged[i][1]=arr.get(i)[1];
+            ans[i][0]=l.get(i)[0];
+            ans[i][1]=l.get(i)[1];
         }
-        return merged;
+        return ans;
     }
 }
