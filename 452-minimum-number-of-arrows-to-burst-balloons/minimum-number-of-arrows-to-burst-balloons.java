@@ -1,16 +1,21 @@
 class Solution {
     public int findMinArrowShots(int[][] points) {
-        Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]));
-        int lastend=points[0][1];
-        int b=1;
+        Arrays.sort(points,(a,b)->
+        {
+            if(a[1]==b[1])
+                return Integer.compare(a[0],b[0]);
+            return Integer.compare(a[1],b[1]);
+        });
+        int end=points[0][1];
+        int cnt=1;
         for(int i=1;i<points.length;i++)
         {
-            if(points[i][0]>lastend)
+            if(points[i][0]>end)
             {
-                b++;
-                lastend=points[i][1];
+                cnt++;
+                end=points[i][1];
             }
         }
-        return b;
+        return cnt;
     }
 }
