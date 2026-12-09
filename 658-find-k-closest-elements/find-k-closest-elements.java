@@ -9,24 +9,21 @@ class Solution {
             else
                 r=mid;
         }
-        List<Integer> lis=new ArrayList<>();
-        r=l;
         l=l-1;
-        while(lis.size()<k)
+        while(r-l-1<k)
         {
-            if(l>=0 && r<arr.length)
-            {
-                if(x-arr[l]<=arr[r]-x && arr[l]<arr[r])
-                    lis.add(arr[l--]);
-                else
-                    lis.add(arr[r++]);
-            }
-            else if(l>=0)
-                lis.add(arr[l--]);
+            if(l<0)
+                r++;
+            else if(r==arr.length)
+                l--;
+            else if(Math.abs(arr[l]-x)<=Math.abs(arr[r]-x))
+                l--;
             else
-                lis.add(arr[r++]);
+                r++;
         }
-        Collections.sort(lis);
-        return lis;
+        List<Integer> li=new ArrayList<>();
+        for(int i=l+1;i<r;i++)
+            li.add(arr[i]);
+        return li;
     }
 }
