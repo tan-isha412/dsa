@@ -1,46 +1,42 @@
 class Solution {
     public int minDays(int[] bloomDay, int m, int k) {
-        if((long) m * k > bloomDay.length) return -1;         
-        int l=Integer.MAX_VALUE,r=0;
+        if(bloomDay.length<m*k) return -1;
+        int minm=Integer.MAX_VALUE,maxm=-1;
         for(int b:bloomDay)
         {
-            if(b>r)
-                r=b;
-            if(b<l)
-                l=b;
+            minm=Math.min(minm,b);
+            maxm=Math.max(maxm,b);
         }
         int ans=-1;
-        while(l<=r)
+        while(minm<=maxm)
         {
-            int mid=(l+r)/2;
+            int mid=minm+(maxm-minm)/2;
             if(canMake(bloomDay,m,k,mid))
             {
                 ans=mid;
-                r=mid-1;
+                maxm=mid-1;
             }
             else
-                l=mid+1;
+                minm=mid+1;
         }
         return ans;
     }
-    public boolean canMake(int[] bloomDay, int m, int k,int d)
+    private boolean canMake(int[] bloomDay,int m,int k,int mid)
     {
-        int curr=0;
+        int cnt=0;
+        int bouq=0;
         for(int b:bloomDay)
         {
-            if(b<=d)
-            {
-                curr++;
-                if(curr==k)
-                {
-                    m--;
-                    curr=0;
-                }
-                if(m==0) return true;
-            }
+            if(b<=mid)
+                cnt++;
             else
-                curr=0;
+                cnt=0;
+            if(cnt==k)
+            {
+                cnt=0;
+                bouq++;
+            }
         }
-        return false;
+        return bouq>=m;
     }
 }
