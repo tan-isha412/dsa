@@ -3,7 +3,7 @@ class Solution {
         int l=0,r=nums.length-1;
         while(l<=r)
         {
-            int mid=(l+r)/2;
+            int mid=l+(r-l)/2;
             if(nums[mid]==target) return true;
             if(nums[l]==nums[mid] && nums[mid]==nums[r])
             {
@@ -13,16 +13,16 @@ class Solution {
             }
             if(nums[l]<=nums[mid])
             {
-                if(nums[mid]>=target && nums[l]<=target)
+                if(nums[l]<=target && target<=nums[mid])
                     r=mid-1;
-                else 
+                else
                     l=mid+1;
             }
             else
             {
-                if(nums[mid]<target && nums[r]>=target)
+                if(nums[mid]<target && target<=nums[r])
                     l=mid+1;
-                else 
+                else
                     r=mid-1;
             }
         }
