@@ -15,7 +15,9 @@ class Node {
 
 class Solution {
     public Node copyRandomList(Node head) {
+        if(head==null) return null;
         Map<Node,Node> m=new HashMap<>();
+        m.put(null,null);
         Node curr=head;
         while(curr!=null)
         {
@@ -25,14 +27,8 @@ class Solution {
         curr=head;
         while(curr!=null)
         {
-            if(curr.next!=null)
-                m.get(curr).next=m.get(curr.next);
-            else
-                m.get(curr).next=null;
-            if(curr.random!=null)
-                m.get(curr).random=m.get(curr.random);
-            else
-                m.get(curr).random=null;
+            m.get(curr).next=m.get(curr.next);
+            m.get(curr).random=m.get(curr.random);
             curr=curr.next;
         }
         return m.get(head);
