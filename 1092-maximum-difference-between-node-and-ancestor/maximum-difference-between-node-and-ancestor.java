@@ -14,17 +14,19 @@
  * }
  */
 class Solution {
+    int diff=0;
     public int maxAncestorDiff(TreeNode root) {
-        if(root==null) return 0;
-        return maxmDiff(root,10001,-1);
+        maxDiff(root,10001,-1);
+        return diff;
     }
-    public int maxmDiff(TreeNode curr,int minm,int maxm)
+    public void maxDiff(TreeNode root,int minm,int maxm)
     {
-        if(curr==null) return maxm-minm;
-        minm=Math.min(minm,curr.val);
-        maxm=Math.max(maxm,curr.val);
-        int l=maxmDiff(curr.left,minm,maxm);
-        int r=maxmDiff(curr.right,minm,maxm);
-        return Math.max(l,r);
+        if(root==null) return;
+        minm=Math.min(minm,root.val);
+        maxm=Math.max(maxm,root.val);
+        if(diff<maxm-minm)
+            diff=maxm-minm;
+        maxDiff(root.left,minm,maxm);
+        maxDiff(root.right,minm,maxm);
     }
 }
