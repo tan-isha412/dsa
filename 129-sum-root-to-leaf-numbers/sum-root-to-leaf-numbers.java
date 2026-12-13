@@ -16,19 +16,19 @@
 class Solution {
     int sum=0;
     public int sumNumbers(TreeNode root) {
-        backtrack(root,0);
+        sumN(root,0);
         return sum;
     }
-    public void backtrack(TreeNode root,int currsum)
+    public void sumN(TreeNode root,int currSum)
     {
         if(root==null) return;
-        currsum=currsum*10+root.val;
+        currSum=currSum*10+root.val;
         if(root.left==null && root.right==null)
         {
-            sum+=currsum;
+            sum+=currSum;
             return;
         }
-        backtrack(root.left,currsum);
-        backtrack(root.right,currsum);
+        sumN(root.left,currSum);
+        sumN(root.right,currSum);
     }
 }
