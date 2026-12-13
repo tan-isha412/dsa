@@ -15,36 +15,37 @@
  */
 class Pair
 {
-    TreeNode curr;
-    int w;
-    Pair(TreeNode curr,int w)
+    TreeNode n;
+    long pos;
+    Pair(TreeNode n,long pos)
     {
-        this.curr=curr;
-        this.w=w;
+        this.n=n;
+        this.pos=pos;
     }
 }
 class Solution {
     public int widthOfBinaryTree(TreeNode root) {
-        int maxW=0;
-        if(root==null) return maxW;
         ArrayDeque<Pair> q=new ArrayDeque<>();
         q.offer(new Pair(root,0));
+        long ans=0;
         while(!q.isEmpty())
         {
-            int s=q.size(),minm=Integer.MAX_VALUE,maxm=Integer.MIN_VALUE,f=q.peek().w;
+            long start = q.peek().pos;
+            int s=q.size();
+            long minm=Long.MAX_VALUE,maxm=-1;
             for(int i=0;i<s;i++)
             {
                 Pair obj=q.poll();
-                int n=obj.w-f;
-                minm=Math.min(minm,n);
-                maxm=Math.max(maxm,n);
-                if(obj.curr.left!=null)
-                    q.offer(new Pair(obj.curr.left,(2*n)));
-                if(obj.curr.right!=null)
-                    q.offer(new Pair(obj.curr.right,(2*n+1)));
+                long curId = obj.pos - start;
+                minm = Math.min(minm, curId);
+                maxm = Math.max(maxm, curId);
+                if (obj.n.left != null)
+                    q.offer(new Pair(obj.n.left, 2 * curId));
+                if (obj.n.right != null)
+                    q.offer(new Pair(obj.n.right, 2 * curId + 1));
             }
-            maxW=Math.max(maxW,maxm-minm+1);
+            ans=Math.max(ans,maxm-minm+1);
         }
-        return maxW;
+        return (int)ans;
     }
 }
