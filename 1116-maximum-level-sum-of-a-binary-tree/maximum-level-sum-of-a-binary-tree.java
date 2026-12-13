@@ -15,7 +15,7 @@
  */
 class Solution {
     public int maxLevelSum(TreeNode root) {
-        int maxM=Integer.MIN_VALUE;
+        int maxM=-1000000007;
         int idx=1;
         int ans=1;
         ArrayDeque<TreeNode> q=new ArrayDeque<>();
