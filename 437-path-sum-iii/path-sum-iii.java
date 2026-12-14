@@ -14,21 +14,20 @@
  * }
  */
 class Solution {
+    int suMm=0;
     public int pathSum(TreeNode root, int targetSum) {
         if(root==null) return 0;
-        int par=findPath(root,targetSum);
-        int l=pathSum(root.left,targetSum);
-        int r=pathSum(root.right,targetSum);
-        return par+l+r;
+        return sum(root,0L,targetSum)+pathSum(root.left,targetSum)+pathSum(root.right,targetSum);
     }
-    public int findPath(TreeNode node,long targ)
+    public int sum(TreeNode root,long currSum,int targetSum)
     {
-        if(node==null) return 0;
+        if(root==null) return 0;
+        currSum+=root.val;
         int cnt=0;
-        if(node.val==targ)
+        if(currSum==targetSum)
             cnt++;
-        int l=findPath(node.left,targ-node.val);
-        int r=findPath(node.right,targ-node.val);
-        return cnt+l+r;
+        cnt+=sum(root.left,currSum,targetSum);
+        cnt+=sum(root.right,currSum,targetSum);    
+        return cnt;    
     }
 }
