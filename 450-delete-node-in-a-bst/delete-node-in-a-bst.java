@@ -22,10 +22,8 @@ class Solution {
             root.right=deleteNode(root.right,key);
         else
         {
-            if(root.left==null)
-                return root.right;
-            if(root.right==null)
-                return root.left;
+            if(root.left==null) return root.right;
+            if(root.right==null) return root.left;
             TreeNode del=root.right;
             while(del.left!=null)
                 del=del.left;
