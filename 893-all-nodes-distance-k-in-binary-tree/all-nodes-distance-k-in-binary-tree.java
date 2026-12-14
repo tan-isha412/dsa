@@ -8,32 +8,47 @@
  * }
  */
 class Solution {
-    List<Integer> ans=new ArrayList<>();
-    Set<TreeNode> visited=new HashSet<>();
-    Map<TreeNode,TreeNode> parMap=new HashMap<>();
+    Map<TreeNode,TreeNode> pMap=new HashMap<>();        
+    List<Integer> l=new ArrayList<>();
     public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
-        build(root,null);
-        dfs(target,0,k);
-        return ans;
+        createParMap(root,null);
+        TreeNode f=find(root,target);
+        TreeNode prev=new TreeNode(505);
+        addK(f,prev,k);
+        return l;
     }
-    public void build(TreeNode ch,TreeNode par)
+    public void createParMap(TreeNode curr,TreeNode par)
     {
-        if(ch==null) return;
-        parMap.put(ch,par);
-        build(ch.left,ch);
-        build(ch.right,ch);
+        if(curr==null) return;
+        pMap.put(curr,par);
+        createParMap(curr.left,curr);
+        createParMap(curr.right,curr);
     }
-    public void dfs(TreeNode curr,int len,int k)
+    public TreeNode find(TreeNode curr,TreeNode target)
     {
-        if(len>k || curr==null || visited.contains(curr)) return;
-        visited.add(curr);
-        if(len==k)
+        if(curr==null) return null;
+        if(curr.val==target.val) return curr;
+        TreeNode l=find(curr.left,target);
+        if(l!=null)
+            return l;
+        TreeNode r=find(curr.right,target);
+        if(r!=null)
+            return r;
+        return null;
+    }
+    public void addK(TreeNode curr,TreeNode prev,int k)
+    {
+        if(curr==null) return;
+        if(k==0)
         {
-            ans.add(curr.val);
+            l.add(curr.val);
             return;
         }
-        dfs(curr.left,len+1,k);
-        dfs(curr.right,len+1,k);
-        dfs(parMap.get(curr),len+1,k);
+        if(curr.left!=prev)
+            addK(curr.left,curr,k-1);
+        if(curr.right!=prev)
+            addK(curr.right,curr,k-1);
+        if(pMap.get(curr)!=prev)
+            addK(pMap.get(curr),curr,k-1);
     }
 }
