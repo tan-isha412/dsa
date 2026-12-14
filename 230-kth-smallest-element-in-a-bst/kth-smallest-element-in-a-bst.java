@@ -15,7 +15,6 @@
  */
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
-        int n=0;
         ArrayDeque<TreeNode> st=new ArrayDeque<>();
         TreeNode curr=root;
         while(!st.isEmpty() || curr!=null)
@@ -25,10 +24,10 @@ class Solution {
                 st.push(curr);
                 curr=curr.left;
             }
-            curr=st.pop();
-            n++;
-            if(n==k) return curr.val;
-            curr=curr.right;
+            k--;
+            TreeNode pop=st.pop();
+            if(k==0) return pop.val;
+            curr=pop.right;
         }
         return -1;
     }
