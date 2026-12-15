@@ -5,14 +5,21 @@ class Solution {
             m.put(w,m.getOrDefault(w,0)+1);
         PriorityQueue<String> pq=new PriorityQueue<>((a,b)->
         {
-            if(m.get(a)==m.get(b))
-                return a.compareTo(b);
-            return Integer.compare(m.get(b),m.get(a));
+            if(m.get(a).equals(m.get(b)))
+                return b.compareTo(a);
+            return m.get(a)-m.get(b);
         });
-        pq.addAll(m.keySet());
-        List<String> ans=new ArrayList<>();
-        for(int i=0;i<k;i++)
-            ans.add(pq.poll());
-        return ans;
+        for(String w:m.keySet())
+        {
+            pq.offer(w);
+            if(pq.size()>k)
+                pq.poll();
+        }
+        List<String> list = new ArrayList<>();
+        while (!pq.isEmpty()) {
+            list.add(pq.poll());
+        }
+        Collections.reverse(list);
+        return list;
     }
 }
