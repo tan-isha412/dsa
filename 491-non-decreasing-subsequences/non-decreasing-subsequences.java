@@ -1,28 +1,22 @@
 class Solution {
+    List<List<Integer>> ans=new ArrayList<>();
     public List<List<Integer>> findSubsequences(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> l = new ArrayList<>();
-        backtrack(0, nums, l, ans);
+        find(0,-101,nums,new ArrayList<>());
         return ans;
     }
-    
-    public void backtrack(int idx, int[] nums, List<Integer> l, List<List<Integer>> ans) {
+    public void find(int curr, int prevEle, int[] n, List<Integer> l) {
         if (l.size() >= 2) {
             ans.add(new ArrayList<>(l));
         }
-        
-        Set<Integer> used = new HashSet<>();
-        for (int i = idx; i < nums.length; i++) {
-            if (used.contains(nums[i])) {
+        Set<Integer> used = new HashSet<>(); 
+        for (int i = curr; i < n.length; i++) {
+            if (n[i] < prevEle || used.contains(n[i])) 
                 continue;
-            }
-            
-            if (l.isEmpty() || l.get(l.size() - 1) <= nums[i]) {
-                used.add(nums[i]); 
-                l.add(nums[i]);
-                backtrack(i + 1, nums, l, ans);
-                l.remove(l.size() - 1); 
-            }
+            used.add(n[i]);
+            l.add(n[i]);
+            find(i + 1, n[i], n, l); 
+            l.remove(l.size() - 1);
         }
     }
+
 }
