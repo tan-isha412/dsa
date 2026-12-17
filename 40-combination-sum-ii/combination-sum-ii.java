@@ -2,22 +2,22 @@ class Solution {
     List<List<Integer>> ans=new ArrayList<>();
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         Arrays.sort(candidates);
-        combination(candidates,target,0,0,new ArrayList<>());
+        sum(0,target,candidates,new ArrayList<>());
         return ans;
     }
-    public void combination(int[] nums,int target,int sum,int start,List<Integer> l)
+    public void sum(int start,int targ,int[] c,List<Integer> l)
     {
-        if(sum==target)
+        if(targ==0)
         {
             ans.add(new ArrayList<>(l));
-            return;
+            return ;
         }
-        if(sum>target || start==nums.length) return;
-        for(int i=start;i<nums.length;i++)
+        if(targ<0 || start==c.length) return;
+        for(int i=start;i<c.length;i++)
         {
-            if(i>start && nums[i]==nums[i-1]) continue;
-            l.add(nums[i]);
-            combination(nums,target,sum+nums[i],i+1,l);
+            if(i>start && c[i]==c[i-1]) continue;
+            l.add(c[i]);
+            sum(i+1,targ-c[i],c,l);
             l.remove(l.size()-1);
         }
     }
