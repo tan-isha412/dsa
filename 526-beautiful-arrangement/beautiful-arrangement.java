@@ -1,23 +1,28 @@
 class Solution {
     int cnt=0;
     public int countArrangement(int n) {
-        backtrack(1,n,new boolean[n]);
+        backtrack(new boolean[n],1,n,new ArrayList<>());
         return cnt;
     }
-    public void backtrack(int idx,int n,boolean[] b)
+    public void backtrack(boolean[] v,int pos,int n,List<Integer> l)
     {
-        if(idx>n)
+        if(l.size()==n)
         {
             cnt++;
             return;
         }
         for(int i=1;i<=n;i++)
         {
-            if((i%idx==0 || idx%i==0) && !b[i-1])
+            if(!v[i-1])
             {
-                b[i-1]=true;
-                backtrack(idx+1,n,b);
-                b[i-1]=false;
+                if(i%pos==0 || pos%i==0)
+                {
+                    v[i-1]=true;
+                    l.add(i);
+                    backtrack(v,pos+1,n,l);
+                    l.remove(l.size()-1);
+                    v[i-1]=false;
+                }
             }
         }
     }
