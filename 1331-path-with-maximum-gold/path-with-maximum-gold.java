@@ -1,32 +1,31 @@
 class Solution {
-    int[] row={1,0,0,-1};
-    int[] col={0,1,-1,0};
+    int[] row={-1,1,0,0};
+    int[] col={0,0,-1,1};
     public int getMaximumGold(int[][] grid) {
         int maxm=0;
         for(int i=0;i<grid.length;i++)
         {
             for(int j=0;j<grid[0].length;j++)
-            {
-                if(grid[i][j]>0)
-                    maxm=Math.max(maxm,dfs(i,j,grid,0));
-            }
+                maxm=Math.max(maxm,collect(i,j,grid,0));
         }
         return maxm;
     }
-    public int dfs(int r,int c,int[][] grid,int val)
+    public int collect(int r,int c,int[][] grid,int sum)
     {
-        if(r<0 || c<0 || r>=grid.length || c>=grid[0].length || grid[r][c]==0)
-            return val;
-        int curr=grid[r][c];
+        if(r<0 || c<0 || r==grid.length || c==grid[0].length || grid[r][c]==0)
+            return sum;
+        sum+=grid[r][c];
+        int val=grid[r][c];
         grid[r][c]=0;
-        int maxm=val+curr;
+        int maxm=0;
         for(int i=0;i<4;i++)
         {
             int newr=r+row[i],newc=c+col[i];
-            int bb=dfs(newr,newc,grid,val+curr);
-            maxm=Math.max(maxm,bb);
+            int ans=collect(newr,newc,grid,sum);
+            if(ans>maxm)
+                maxm=ans;
         }
-        grid[r][c]=curr;
+        grid[r][c]=val;
         return maxm;
     }
 }
