@@ -15,7 +15,7 @@ class Solution {
         {
             if(!v[i-1])
             {
-                if(i%pos==0 || pos%i==0)
+                if(pos%i==0 || i%pos==0)
                 {
                     v[i-1]=true;
                     backtrack(v,pos+1,n);
