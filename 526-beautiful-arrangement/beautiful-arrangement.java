@@ -1,12 +1,12 @@
 class Solution {
     int cnt=0;
     public int countArrangement(int n) {
-        backtrack(new boolean[n],1,n,new ArrayList<>());
+        backtrack(new boolean[n],1,n);
         return cnt;
     }
-    public void backtrack(boolean[] v,int pos,int n,List<Integer> l)
+    public void backtrack(boolean[] v,int pos,int n)
     {
-        if(l.size()==n)
+        if(pos>n)
         {
             cnt++;
             return;
@@ -18,9 +18,7 @@ class Solution {
                 if(i%pos==0 || pos%i==0)
                 {
                     v[i-1]=true;
-                    l.add(i);
-                    backtrack(v,pos+1,n,l);
-                    l.remove(l.size()-1);
+                    backtrack(v,pos+1,n);
                     v[i-1]=false;
                 }
             }
