@@ -1,23 +1,23 @@
 class Solution {
+    List<List<String>> ans=new ArrayList<>();
     public List<List<String>> partition(String s) {
-        List<List<String>> ans=new ArrayList<>();
-        backtrack(0,s,ans,new ArrayList<>());
+        backtrack(0,s,new ArrayList<>());
         return ans;
     }
-    public void backtrack(int start,String s,List<List<String>> ans,List<String> l)
+    public void backtrack(int start,String s,List<String> l)
     {
         if(start==s.length())
         {
             ans.add(new ArrayList<>(l));
             return;
         }
-        for(int i=start;i<s.length();i++)
+        for(int i=start+1;i<=s.length();i++)
         {
-            String temp=s.substring(start,i+1);
-            if(palin(temp))
+            String adds=s.substring(start,i);
+            if(palin(adds))
             {
-                l.add(temp);
-                backtrack(i+1,s,ans,l);
+                l.add(adds);
+                backtrack(i,s,l);
                 l.remove(l.size()-1);
             }
         }
@@ -25,11 +25,13 @@ class Solution {
     public boolean palin(String s)
     {
         int l=0,r=s.length()-1;
-        while(l<=r && s.charAt(l)==s.charAt(r))
+        while(l<=r)
         {
+            if(s.charAt(l)!=s.charAt(r))
+                return false;
             l++;
             r--;
         }
-        return l>r;
+        return true;
     }
 }
