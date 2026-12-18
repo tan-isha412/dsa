@@ -1,29 +1,31 @@
 class Solution {
+    List<String> ans = new ArrayList<>();
     public List<String> restoreIpAddresses(String s) {
-        List<String> ans=new ArrayList<>();
-        restore(0,s,new StringBuilder(),0,ans);
+        if (s.length() < 4 || s.length() > 12) 
+            return ans;
+        backtrack(0, s, 0, "");
         return ans;
     }
-    public void restore(int start,String s,StringBuilder sb,int segs,List<String> ans)
-    {
-        if(segs==4 && start==s.length())
+    public void backtrack(int start, String s, int val, String sb) {
+        if (start == s.length() && val == 4) 
         {
-            ans.add(sb.toString());
+            ans.add(sb);
             return;
         }
-        if(segs==4 || start==s.length()) return;
-        int len=sb.length();
-        for(int i=1;i<=3;i++)
+        if (start >= s.length() || val == 4) 
+            return;
+        for (int i = start + 1; i <= Math.min(start + 3, s.length()); i++) 
         {
-            int newstart=start+i;
-            if(newstart>s.length()) break;
-            String attachment=s.substring(start,newstart);
-            if(attachment.length()>1 && attachment.startsWith("0") || Integer.parseInt(attachment)>255) break;
-            if(segs>0)
-                sb.append('.');
-            sb.append(attachment);
-            restore(newstart,s,sb,segs+1,ans);
-            sb.setLength(len);
+            String part = s.substring(start, i);
+            if (part.length() > 1 && part.charAt(0) == '0') 
+                break;
+            if (Integer.parseInt(part) <= 255) 
+            {
+                String curr = sb + part;
+                if (val < 3)
+                    curr += ".";
+                backtrack(i, s, val + 1, curr);
+            }
         }
     }
 }
