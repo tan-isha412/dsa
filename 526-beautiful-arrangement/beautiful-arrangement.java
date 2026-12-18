@@ -13,14 +13,11 @@ class Solution {
         }
         for(int i=1;i<=n;i++)
         {
-            if(!v[i-1])
+            if(!v[i-1] && (pos%i==0 || i%pos==0))
             {
-                if(pos%i==0 || i%pos==0)
-                {
-                    v[i-1]=true;
-                    backtrack(v,pos+1,n);
-                    v[i-1]=false;
-                }
+                v[i-1]=true;
+                backtrack(v,pos+1,n);
+                v[i-1]=false;
             }
         }
     }
