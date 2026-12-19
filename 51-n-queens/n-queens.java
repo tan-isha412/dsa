@@ -1,36 +1,51 @@
 class Solution {
-    Set<Integer> cols=new HashSet<>();
-    Set<Integer> diag1=new HashSet<>();         //row-col
-    Set<Integer> diag2=new HashSet<>();         //row+col
     List<List<String>> ans=new ArrayList<>();
     public List<List<String>> solveNQueens(int n) {
-        backtrack(0,n,new ArrayList<>());
+        char[][] b=new char[n][n];
+        for(int i=0;i<n;i++)
+            Arrays.fill(b[i],'.');
+        backtrack(0,n,b);
         return ans;
     }
-    public void backtrack(int r,int n,List<String> l)
+    public void backtrack(int r,int n,char[][] b)
     {
         if(r==n)
         {
-            ans.add(new ArrayList<>(l));
+            buildB(b);
             return;
         }
         for(int i=0;i<n;i++)
         {
-            if(!cols.contains(i) && !diag1.contains(r-i) && !diag2.contains(r+i))
+            if(isSafe(r,i,b))
             {
-                char[] row = new char[n];
-                Arrays.fill(row, '.');
-                row[i] = 'Q';
-                cols.add(i);
-                diag1.add(r-i);
-                diag2.add(r+i);
-                l.add(new String(row));
-                backtrack(r+1,n,l);
-                diag2.remove(r+i);
-                diag1.remove(r-i);
-                cols.remove(i);
-                l.remove(l.size()-1);
+                b[r][i]='Q';
+                backtrack(r+1,n,b);
+                b[r][i]='.';
             }
         }
+    }
+    public boolean isSafe(int r,int c,char[][] b)
+    {
+        int n=b.length;
+        for(int i=0;i<n;i++)
+        {
+            if(b[i][c]=='Q') return false;
+        }
+        for(int i=r-1,j=c-1;i>=0 && j>=0;i--,j--)
+        {
+            if(b[i][j]=='Q') return false;
+        }
+        for(int i=r-1,j=c+1;i>=0 && j<n;i--,j++)
+        {
+            if(b[i][j]=='Q') return false;
+        }
+        return true;
+    }
+    public void buildB(char[][] b)
+    {
+        List<String> l=new ArrayList<>();
+        for(int i=0;i<b.length;i++)
+            l.add(new String(b[i]));
+        ans.add(new ArrayList<>(l));
     }
 }
