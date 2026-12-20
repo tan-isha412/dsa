@@ -3,18 +3,20 @@ class Solution {
         int sum=0;
         for(int n:nums)
             sum+=n;
-        if(sum%2==1) return false;
-        int target=sum/2;
-        boolean[] dp=new boolean[target+1];
-        dp[0]=true;
+        if(sum%2!=0) return false;
+        int targ=sum/2;
+        boolean[] can=new boolean[targ+1];
+        can[0]=true;
         for(int n:nums)
         {
-            for(int j=target;j>=0;j--)
+            for(int i=targ;i>=n;i--)
             {
-                if(j>=n && dp[j-n])
-                    dp[j]=true;
+                if(can[i-n])
+                    can[i]=true;
+                if(can[targ])
+                    return true;
             }
         }
-        return dp[target];
+        return can[targ];
     }
 }
