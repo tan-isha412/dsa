@@ -1,19 +1,17 @@
 class Solution {
-    int cnt=0;
     public int findTargetSumWays(int[] nums, int target) {
-        backtrack(nums,0,target,0);
-        return cnt;
-    }
-    public void backtrack(int[] nums,int idx,int target,int currsum)
-    {
-        if(idx==nums.length)
+        int sum=0;
+        for(int n:nums)
+            sum+=n;
+        if (Math.abs(target) > sum || (sum - target) % 2 != 0) return 0;
+        int goal = (sum - target) / 2;
+        int[] ways = new int[goal + 1];
+        ways[0] = 1;  
+        for (int x : nums) 
         {
-            if(currsum==target) 
-                cnt++;
-            return;
+            for (int s = goal; s >= x; s--) 
+                ways[s] += ways[s - x];
         }
-        backtrack(nums,idx+1,target,currsum+nums[idx]);
-        backtrack(nums,idx+1,target,currsum-nums[idx]);
+        return ways[goal];
     }
-
 }
