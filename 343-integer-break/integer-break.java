@@ -6,8 +6,11 @@ class Solution {
         {
             for(int j=1;j<i;j++)
             {
-                int cMax=Math.max(j*(i-j),dp[j]*(i-j));
-                dp[i]=Math.max(dp[i],cMax);
+                int cMax=j*(i-j);
+                if((dp[j]*(i-j))>cMax)
+                    cMax=(dp[j]*(i-j));
+                if(dp[i]<cMax)
+                    dp[i]=cMax;
             }
         }
         return dp[n];
