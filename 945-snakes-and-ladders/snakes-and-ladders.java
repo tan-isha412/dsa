@@ -1,42 +1,51 @@
 class Solution {
     public int snakesAndLadders(int[][] board) {
-        int dest=board.length*board.length;
-        ArrayDeque<Integer> q=new ArrayDeque<>();
-        Set<Integer> v=new HashSet<>();
-        q.offer(1);
-        v.add(1);
-        int steps=0;
-        while(!q.isEmpty())
-        {
-            int s=q.size();
-            for(int j=0;j<s;j++)
-            {
-            int curr=q.poll();
-            if(curr==dest) return steps;
-            for(int i=1;i<=6;i++)
-            {
-                if(curr+i>dest) continue;
-                int next=curr+i;
-                int[] coord=get(next,board.length);
-                if(board[coord[0]][coord[1]]!=-1)
-                    next=board[coord[0]][coord[1]];
-                if(!v.contains(next))
-                {
-                    q.offer(next);
-                    v.add(next);
+        int n = board.length;
+        int target = n * n;
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        boolean[] visited = new boolean[target + 1];
+        
+        q.offer(find(1, n)); 
+        visited[1] = true;
+        int cnt = 0;
+
+        while (!q.isEmpty()) {
+            int s = q.size();
+            for (int i = 0; i < s; i++) {
+                int[] curr = q.poll();
+                if (curr[2] == target) return cnt; 
+                for (int j = 1; j <= 6; j++) {
+                    int nextSquare = curr[2] + j;
+                    if (nextSquare <= target) {
+                        int[] pos = find(nextSquare, n);
+                        if (board[pos[0]][pos[1]] != -1) {
+                            int dest = board[pos[0]][pos[1]];
+                            pos = find(dest, n);
+                        }
+                        if (!visited[pos[2]]) {
+                            visited[pos[2]] = true;
+                            q.offer(pos);
+                        }
+                    }
                 }
             }
-            }
-            steps++;
+            cnt++;
         }
         return -1;
     }
-    public int[] get(int n,int len)
-    {
-        int row=(n-1)/len;
-        int col=(n-1)%len;
-        if(row%2==1)
-            col=len-1-col;
-        return new int[]{len-1-row,col};
+
+    public int[] find(int curr, int n) {
+        int[] ans = new int[3];
+        int rFromBottom = (curr - 1) / n;
+        ans[0] = (n - 1) - rFromBottom;
+        
+        if (rFromBottom % 2 == 0) {
+            ans[1] = (curr - 1) % n;
+        } else {
+            ans[1] = (n - 1) - ((curr - 1) % n);
+        }
+        ans[2] = curr;
+        return ans;
     }
+
 }
