@@ -5,14 +5,15 @@ class Solution {
         int jumps=0;
         for(int i=0;i<nums.length;i++)
         {
+            if(i>currend) return 0;
             currend=Math.max(currend,i+nums[i]);
-            if(currend>=nums.length-1)
-                return jumps+1;
             if(i==farthest)
             {
                 farthest=currend;
                 jumps++;
             }
+            if(farthest>=nums.length-1)
+                break;
         }
         return jumps;
     }
