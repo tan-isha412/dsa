@@ -13,8 +13,6 @@ class Solution {
                 done++;
                 ptr++;
             }
-            if(ptr==tt)
-                break;
         }
         return done;
     }
