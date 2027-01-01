@@ -1,20 +1,12 @@
 class Solution {
     public int maximizeGreatness(int[] nums) {
-        Arrays.sort(nums); 
-        ArrayDeque<Integer> q = new ArrayDeque<>();
-        for (int num : nums) 
-            q.offer(num);
-        int len = 0;
-        for (int num : nums) 
-        {
-            while (!q.isEmpty() && q.peek() <= num) 
-                q.poll();
-            if (!q.isEmpty()) 
-            {
-                q.poll();
-                len++;
-            }
+        Arrays.sort(nums);
+        int i = 0;
+        for (int j = 0; j < nums.length; j++) 
+        { 
+            if (nums[j] > nums[i]) 
+                i++;
         }
-        return len;
+        return i;
     }
 }
